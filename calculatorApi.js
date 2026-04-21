@@ -9,6 +9,7 @@ app.get('/', (req, res) => {
     res.sendFile(path.join(__dirname, 'index.html'));
 });
 
+
 // Endpoint API per il calcolo
 app.post('/api/somma', (req, res) => {
     const { n1, n2 } = req.body;

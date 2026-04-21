@@ -1,9 +1,11 @@
 var schermo = document.getElementById("schermo");
+// FUNZIONE CHE INTERCETTA I VALORI DEI TASTI PREMUTI DA UTENTE
 
 function aggiungi(s){
     schermo.value += s;
-    const regexCalcolatrice = /^\d+\s*[\+\-\*\/]\s*\d+$/;
-
+    const regexCalcolatrice = /^\d+\s*[\+\-\*\/]\s*\d+[\=]$/;
+    // ho corretto questa riga perché la stringa si verificafa vera all'inserimento del secondo numero
+    // però così diventava impossibile avere un secondo numero di due cifre, mentre ora il calcolo parte solo quando in fondo alla stringa vede "="
     if (regexCalcolatrice.test(schermo.value)){
         if (schermo.value.includes("+")){
             console.log(`contiene il segno: ${schermo.value}`);
@@ -26,8 +28,6 @@ function cancella(){
 }
 
 
-
-
 async function somma(formula) {
             console.log("Formula: " + formula);
             const operators = formula.split("+")
@@ -35,7 +35,7 @@ async function somma(formula) {
             const n2 = operators[1];
             console.log("Operatore 1: " + operators[0]);
             console.log("Operatore 2: " + operators[1]);   
-            const response = await fetch('http://127.0.0.1:3000/api/somma', {
+            const response = await fetch('http://localhost:3000/api/somma', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ n1, n2 })
@@ -52,7 +52,7 @@ async function sottrazione(formula) {
             const n2 = operators[1];
             console.log("Operatore 1: " + operators[0]);
             console.log("Operatore 2: " + operators[1]);   
-            const response = await fetch('http://127.0.0.1:3000/api/sottrazione', {
+            const response = await fetch('http://localhost:3000/api/sottrazione', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ n1, n2 })
@@ -69,7 +69,7 @@ async function divisione(formula) {
             const n2 = operators[1];
             console.log("Operatore 1: " + operators[0]);
             console.log("Operatore 2: " + operators[1]);   
-            const response = await fetch('http://127.0.0.1:3000/api/divisione', {
+            const response = await fetch('http://localhost:3000/api/divisione', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ n1, n2 })
@@ -86,7 +86,7 @@ async function moltiplicazione(formula) {
             const n2 = operators[1];
             console.log("Operatore 1: " + operators[0]);
             console.log("Operatore 2: " + operators[1]);   
-            const response = await fetch('http://127.0.0.1:3000/api/moltiplicazione', {
+            const response = await fetch('http://localhost:3000/api/moltiplicazione', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ n1, n2 })
